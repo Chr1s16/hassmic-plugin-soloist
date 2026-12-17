@@ -1,6 +1,6 @@
 # hassmic-plugin-soloist
 
-**Spotify Connect for an Echo Dot (3rd gen) running [hassmic](https://github.com/Gamer92000/echo-dot-assist), v1.0.0.**
+**Spotify Connect for Amazon Echo devices running [hassmic](https://github.com/Gamer92000/echo-dot-assist), v1.0.0.**
 
 Spotify's own **Soloist** player runs as a root service beside hassmic. The hassmic plugin *Spotify Connect (Soloist)*
 plays its sound as a hassmic music source, keeps Spotify's volume and the Echo's in step, and shows Soloist's state on the
@@ -36,7 +36,7 @@ hassmic settings page and in Home Assistant.
 
 ## Requirements
 
-- A rooted Echo Dot (3rd gen) with hassmic and root adb over Wi-Fi (port 5555).
+- A rooted ARM Amazon Echo running hassmic with root adb over Wi-Fi (port 5555). Built and tested on an Echo Dot (3rd gen); should work on other ARM Echo models supported by hassmic (minor path adjustments such as busybox location may be needed on untested models).
 - hassmic with the **root own-address `net.listen` patch** (accepts a connection from the Echo itself only when a root
   process made it). PR to `Gamer92000/echo-dot-assist`: https://github.com/Gamer92000/echo-dot-assist/pull/384. Until it is merged, use a hassmic build that
   includes it.
