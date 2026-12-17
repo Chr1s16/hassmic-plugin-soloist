@@ -38,7 +38,7 @@ hassmic settings page and in Home Assistant.
 
 - A rooted Echo Dot (3rd gen) with hassmic and root adb over Wi-Fi (port 5555).
 - hassmic with the **root own-address `net.listen` patch** (accepts a connection from the Echo itself only when a root
-  process made it). PR to `Gamer92000/echo-dot-assist`: *link to the PR*. Until it is merged, use a hassmic build that
+  process made it). PR to `Gamer92000/echo-dot-assist`: https://github.com/Gamer92000/echo-dot-assist/pull/384. Until it is merged, use a hassmic build that
   includes it.
 - A Spotify account and a **Soloist API key** from the Spotify developer dashboard (<https://developer.spotify.com>).
 - A Windows PC with `adb` (Android platform-tools) for `install.ps1`.
