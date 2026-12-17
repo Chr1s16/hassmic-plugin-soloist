@@ -1,0 +1,37 @@
+{
+ "id": "soloist",
+ "name": "Spotify Connect (Soloist)",
+ "version": 11,
+ "version_name": "1.0.0",
+ "requires": { "core": 1, "storage": 1, "net.udp": 1, "net.listen": 1, "audio.music": 1, "audio.volume": 1, "ha.entities": 1, "ha.actions": 1 },
+ "author": "Chr1s16",
+ "source": "https://github.com/Chr1s16/hassmic-plugin-soloist",
+ "license": "MIT",
+ "description": "Spotify Connect through Spotify's own Soloist player, which runs as a service beside hassmic (installed separately). This plugin plays its sound as a hassmic music source, keeps the volume in step and shows Soloist's state.",
+ "models": ["*"],
+ "memory_mb": 16,
+ "threads": 1,
+ "capabilities": {
+  "storage": 16,
+  "net.udp": 1,
+  "net.listen": 1,
+  "audio.music": true,
+  "audio.volume": true,
+  "ha.entities": [
+   { "name": "status", "kind": "text_sensor", "label": "Status", "icon": "mdi:spotify", "page": true },
+   { "name": "now_playing", "kind": "text_sensor", "label": "Now playing", "icon": "mdi:music", "page": true },
+   { "name": "days_left", "kind": "sensor", "label": "Days until the build expires", "unit": "d", "icon": "mdi:calendar-clock", "page": true },
+   { "name": "version", "kind": "text_sensor", "label": "Soloist version", "icon": "mdi:information-outline", "page": true }
+  ],
+  "ha.actions": [
+   { "name": "update", "label": "Update Soloist", "page": true },
+   { "name": "restart", "label": "Restart Soloist", "page": true }
+  ]
+ },
+ "settings": [
+  { "name": "api_key", "label": "Soloist API key", "type": "secret", "help": "From developer.spotify.com (Soloist). Empty: the key already stored on this Echo is kept." },
+  { "name": "name", "label": "Name in Spotify", "type": "text", "help": "The name shown under Spotify Connect devices. Empty: \"Echo Spotify\"." },
+  { "name": "volume", "label": "Start volume", "type": "int", "min": 0, "max": 100, "unit": "%", "default": 40, "help": "Spotify's volume when Soloist starts." },
+  { "name": "volume_sync", "label": "Spotify's volume is the Echo's", "type": "bool", "default": true, "help": "On: Spotify's volume slider moves the Echo's volume and the other way round." }
+ ]
+}
