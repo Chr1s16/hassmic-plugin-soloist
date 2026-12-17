@@ -6,13 +6,14 @@
  *      also sent as UDP datagrams to the hassmic plugin "soloist" on this Echo's own address (address and port read
  *      from $SOLOIST_TAP_FILE, "a.b.c.d port", re-read when it changes); cork/flush/disconnect and the volume Soloist
  *      sets go along as small control datagrams.  PulseAudio itself plays into a null sink: the plugin is what plays.
- *   3. (0.1.10: the PCM goes over UDP, type 'Q', and the TCP connection carries only the plugin's credit back; the
- *      text below is 0.1.7's design, see tcpout.h) backpressure over TCP: when the tap file names the plugin's TCP port (a fourth word), the PCM goes
- *      over a TCP stream to it (tcpout.h) and pa_stream_writable_size says what that stream can take, so Soloist is
- *      paced by what the plugin reads (at the speaker's clock), not by the null sink (the system clock).  The null sink
- *      is fed exactly what it asks for (the PCM, or silence where Soloist wrote less), so PulseAudio neither underruns
- *      nor overflows and Soloist's own timing and underrun logic keep working.  Control (cork, flush, volume) stays on
- *      UDP, at once.  No TCP port, no connection, or a plugin that takes nothing: the old timed tap (type 'P').
+ *   3. (1.0.0) credit-paced audio: when the tap file names the plugin's TCP port (a fourth word), the shim keeps a TCP
+ *      connection to it that carries only the plugin's credit back, and sends the PCM over UDP as datagrams of type
+ *      'Q', straight into the plugin's ring (tcpout.h).  pa_stream_writable_size says how much fits in the credit
+ *      window (at most 600 ms of audio in flight beyond the last credit), so Soloist is paced by what the plugin plays
+ *      (at the speaker's clock), not by the null sink (the system clock).  The null sink is fed exactly what it asks
+ *      for (the PCM, or silence where Soloist wrote less), so PulseAudio neither underruns nor overflows and Soloist's
+ *      own timing and underrun logic keep working.  Control (cork, flush, volume) stays on UDP, at once.  No TCP port,
+ *      no connection, or a plugin that gives no credit: the old timed tap (type 'P').
  * Datagram: "SO" type(1) channels(1) rate(u32 le) seq(u32 le), then the payload (type 'P' timed tap, 'Q' paced by credit: s16le interleaved; 'X':
  * the new epoch, u16 le).
  * MIT licence. */

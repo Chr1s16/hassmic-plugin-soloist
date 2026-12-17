@@ -188,7 +188,7 @@ check 'until_ "grep -q \"waiting for Spotify\" $PS/storage/status" 15' "status: 
 check 'grep -q "Living Room" $PS/storage/status' "the device name of the plugin's setting"
 check '[ "$(cat $R/data/credentials/api_key 2>/dev/null)" = TESTKEY-not-a-real-one ]' "the API key set from the file, by stdin"
 check '! grep -rq TESTKEY $RUN $R/events.log $T/install.log $F/runas.calls 2>/dev/null' "the key in no log"
-check '[ "$(cat $RUN/tap)" = "192.168.1.19 28940 linear" ]' "tap file: own address, plugin port ($(cat $RUN/tap 2>/dev/null))"
+check '[ "$(cat $RUN/tap)" = "192.168.1.19 28940 linear 0" ]' "tap file: own address, plugin port ($(cat $RUN/tap 2>/dev/null))"
 check 'grep -q "^days=89" $PS/storage/status && grep -q "^version=2.0.0.19" $PS/storage/status' "days left and version in the status"
 check 'grep -q -- "-i 35 -w 127.0.0.1:24880" $F/soloist.args' "started with the plugin's volume and the WS API ($(cat $F/soloist.args 2>/dev/null))"
 check 'grep -q "SOLOIST_ZC_PORT=7870" $F/soloist.env && grep -q "LD_LIBRARY_PATH=/opt/tap:/lib" $F/soloist.env' "the shim and its fixed port in Soloist's environment"

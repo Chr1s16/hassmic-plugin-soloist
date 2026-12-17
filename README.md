@@ -71,6 +71,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Ip <echo-ip> 
 The script then installs the 1.0.0 shim (after the plugin: an older plugin ignores its audio), plays a short test tone,
 waits for you to pick **Echo Spotify** in the Spotify app, reboots the Echo and checks everything. Re-running is safe.
 
+**Check the plugin's signature.** `soloist-1.0.0.hmp` is signed with the author's key, whose fingerprint is
+`fc92 0651 936b d785`. The hassmic settings page shows the author's key fingerprint of a plugin installed from a file;
+`python3 plugin/sdk/plugcheck.py show soloist-1.0.0.hmp` prints it too.
+
 Uninstall: `install.ps1 -Ip <echo-ip> -Uninstall` (`-All` also removes Soloist's data and login). Remove the plugin on the
 Plugins page.
 
@@ -82,11 +86,11 @@ After a hassmic update, `main.sh` is replaced; put the hook back with
 | Path | Content |
 |---|---|
 | `plugin/` | The hassmic plugin (`soloist.c`, `manifest.json`); `sdk/` is hassmic's plugin SDK |
-| `shim/` | The `libpulse.so.0` shim (`soloshim.c`, `tcpout.h`, `pace.h`, `build.sh`) |
+| `shim/` | The `libpulse.so.0` shim (`soloshim.c`, `tcpout.h`, `build.sh`) |
 | `service/` | The service on the Echo: `soloist-service.sh`, `launch.sh`, `soloist.conf`, `trace.awk`, `install.sh`, `uninstall.sh` |
 | `installer/` | `install.ps1` and `device/`: the scripts it runs on the Echo (including `clean-space.sh`) |
 | `tools/` | `build-base.sh` (`base.sqsh`), `soloist-fetch.c` (HTTPS download on the Echo), `make-bundle.sh` (release bundle) |
-| `tests/` | Service scripts against a fake Echo, and host tests of the audio path |
+| `tests/` | Service scripts against a fake Echo, and a host smoke test of the shim's credit channel (`tcp/smoke.c`) |
 
 Not in this repository, on purpose: the Soloist binary (Spotify's), any Spotify API key, and the plugin signing keys.
 
@@ -116,5 +120,39 @@ and its download helper to reach Spotify. Amazon's services are not given that a
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Soloist itself is Spotify's and is not covered by it. The runtime image `base.sqsh` contains
-Debian packages (glibc, PulseAudio and others) under their own licenses (LGPL/GPL).
+MIT, see [LICENSE](LICENSE). Soloist itself is Spotify's and is not covered by it.
+
+The runtime image `base.sqsh` in the release bundle contains files from these **Debian 13 (trixie)** armhf packages,
+under their own licenses (LGPL/GPL and others). Their corresponding source is on
+[snapshot.debian.org](https://snapshot.debian.org/) (by package and version) and
+[packages.debian.org](https://packages.debian.org/trixie/) / <https://sources.debian.org/>:
+
+| Package | Version |
+|---|---|
+| `libc6` | 2.41-12+deb13u5 |
+| `libgcc-s1`, `libstdc++6`, `libatomic1`, `libgomp1` | 14.2.0-19 |
+| `pulseaudio`, `libpulse0` | 17.0+dfsg1-2+b1 |
+| `libasyncns0` | 0.8-6+b5 |
+| `libcap2` | 1:2.75-10+deb13u1+b3 |
+| `libdbus-1-3` | 1.16.2-2 |
+| `libflac14` | 1.5.0+ds-2 |
+| `libltdl7` | 2.5.4-4 |
+| `libmp3lame0` | 3.100-6+b3 |
+| `libmpg123-0t64` | 1.32.10-1+deb13u1 |
+| `libogg0` | 1.3.5-3+b2 |
+| `libopus0` | 1.5.2-2 |
+| `liborc-0.4-0t64` | 1:0.4.41-1 |
+| `libsndfile1` | 1.2.2-2+deb13u1 |
+| `libsoxr0` | 0.1.3-4+b2 |
+| `libspeexdsp1` | 1.2.1-3 |
+| `libsystemd0` | 257.13-1~deb13u1 |
+| `libtdb1` | 2:1.4.13+samba4.22.11+dfsg-0+deb13u1 |
+| `libvorbis0a`, `libvorbisenc2` | 1.3.7-3 |
+| `libwrap0` | 7.6.q-36 |
+| `libx11-6`, `libx11-data`, `libx11-xcb1` | 2:1.8.12-1 |
+| `libxau6` | 1:1.0.11-1 |
+| `libxcb1` | 1.17.0-2+b1 |
+| `libxdmcp6` | 1:1.1.5-1 |
+
+It also contains `sqfstar` from [squashfs-tools](https://github.com/plougher/squashfs-tools) 4.6.1 (GPL-2.0-or-later),
+the shim (`opt/tap/libpulse.so.0`, MIT, this repository) and the CA certificates bundle.
